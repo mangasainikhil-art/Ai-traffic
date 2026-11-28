@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flowstate — AI Traffic Operations</title>
+  <meta name="theme-color" content="#0d1020" />
+  <meta name="description" content="AI-powered traffic operations dashboard for live network intelligence, incidents, forecasts, and adaptive signals." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23a395ff'/%3E%3Cpath d='M27 50h46M50 27v46' stroke='%23141429' stroke-width='11' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="maps.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark"><i data-lucide="waypoints"></i></div><span>flowstate</span></div>
+      <div class="workspace-switcher"><span class="status-dot"></span><span>Metro core</span><i data-lucide="chevrons-up-down"></i></div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <p class="nav-label">Command center</p>
+        <button class="nav-item active" data-view="overview"><i data-lucide="layout-dashboard"></i><span>Overview</span><span class="nav-count">01</span></button>
+        <button class="nav-item" data-view="cameras"><i data-lucide="scan-face"></i><span>Camera intelligence</span></button>
+        <button class="nav-item" data-view="signals"><i data-lucide="traffic-cone"></i><span>Signal control</span></button>
+        <button class="nav-item" data-view="incidents"><i data-lucide="siren"></i><span>Incidents</span><span class="alert-count">3</span></button>
+        <p class="nav-label second">Insights</p>
+        <button class="nav-item" data-view="forecast"><i data-lucide="chart-no-axes-combined"></i><span>Forecast</span></button>
+        <button class="nav-item" data-view="reports"><i data-lucide="file-bar-chart-2"></i><span>Reports</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-status"><span class="pulse-dot"></span><div><strong>All systems operational</strong><small>Last sync 12 sec ago</small></div></div>
+        <button class="nav-item"><i data-lucide="settings-2"></i><span>Settings</span></button>
+        <div class="profile"><div class="avatar">AR</div><div><strong>Alex Rivera</strong><small>Traffic operator</small></div><i data-lucide="more-horizontal"></i></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Operations</span><i data-lucide="chevron-right"></i><strong>Overview</strong></div>
+        <div class="top-actions"><div class="live-indicator"><span class="pulse-dot"></span>Live feed</div><button class="icon-button" aria-label="Notifications"><i data-lucide="bell"></i><span class="notification-dot"></span></button><button class="icon-button" aria-label="Help"><i data-lucide="circle-help"></i></button><span class="date-label">Tue, Oct 08 · 10:42 AM</span></div>
+      </header>
+
+      <section class="page-heading">
+        <div><p class="eyebrow">Tuesday, October 08, 2024 <span>·</span> Morning peak</p><h1>Good morning, Alex <span class="wave">✦</span></h1><p class="intro">Your network is moving smoothly. Here’s the pulse of the city right now.</p></div>
+        <div class="heading-actions"><button class="outline-button" id="refreshBtn"><i data-lucide="refresh-cw"></i>Refresh data</button><button class="primary-button" id="controlBtn"><i data-lucide="sliders-horizontal"></i>Control room</button></div>
+      </section>
+
+      <section class="metric-grid" aria-label="Network metrics">
+        <article class="metric-card"><div class="metric-top"><span>Network health</span><span class="badge success">Excellent</span></div><div class="metric-value">92<span class="metric-unit">%</span></div><div class="metric-foot"><span class="trend up"><i data-lucide="trending-up"></i> 4.8%</span><span>vs yesterday</span><div class="sparkline green"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></article>
+        <article class="metric-card"><div class="metric-top"><span>Active vehicles</span><span class="live-tag"><span class="pulse-dot"></span>Live</span></div><div class="metric-value">18,426</div><div class="metric-foot"><span class="trend neutral"><i data-lucide="minus"></i> 1.2%</span><span>vs last hour</span><div class="sparkline purple"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></article>
+        <article class="metric-card"><div class="metric-top"><span>Avg. travel speed</span><span class="badge blue">Optimal</span></div><div class="metric-value">34.8<span class="metric-unit"> km/h</span></div><div class="metric-foot"><span class="trend up"><i data-lucide="trending-up"></i> 6.4%</span><span>vs yesterday</span><div class="sparkline orange"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></article>
+        <article class="metric-card"><div class="metric-top"><span>Detected incidents</span><span class="badge warning">Needs review</span></div><div class="metric-value">03</div><div class="metric-foot"><span class="trend down"><i data-lucide="trending-down"></i> 2 fewer</span><span>than yesterday</span><div class="sparkline red"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></article>
+      </section>
+
+      <section class="main-grid">
+        <article class="panel map-panel">
+            <div class="panel-heading"><div><p class="eyebrow">Network overview</p><h2>Live traffic flow</h2></div><div class="panel-tools"><span class="updated"><span class="pulse-dot"></span>Updated just now</span><a class="map-link" href="https://www.google.com/maps/@12.9716,77.5946,13z/data=!5m1!1e1" target="_blank" rel="noopener">Open Google Maps</a><button class="icon-button small"><i data-lucide="maximize-2"></i></button></div></div>
+          <div class="map-wrap">
+            <div class="map-legend"><span><i class="legend-line green"></i>Free flow</span><span><i class="legend-line yellow"></i>Moderate</span><span><i class="legend-line red"></i>Congested</span></div>
+            <div class="google-map" id="googleMap" aria-label="Google Maps live traffic map"></div><div class="map-grid"></div><div class="map-roads"><span class="road r1"></span><span class="road r2"></span><span class="road r3"></span><span class="road r4"></span><span class="road r5"></span><span class="road r6"></span><span class="road r7"></span><span class="road r8"></span></div>
+            <div class="map-label label-a">NORTH LOOP <small>34 km/h</small></div><div class="map-label label-b">RIVERFRONT <small>42 km/h</small></div><div class="map-label label-c">CENTRAL AVE <small>18 km/h</small></div><div class="map-label label-d">EAST DISTRICT <small>29 km/h</small></div>
+            <button class="map-pin pin-a" aria-label="Incident at Central Avenue"><i data-lucide="triangle-alert"></i></button><button class="map-pin pin-b" aria-label="Congestion at Riverfront"><i data-lucide="car-front"></i></button><button class="map-pin pin-c" aria-label="Traffic signal cluster"><i data-lucide="traffic-cone"></i></button>
+            <div class="map-controls"><button class="map-control"><i data-lucide="plus"></i></button><button class="map-control"><i data-lucide="minus"></i></button><button class="map-control"><i data-lucide="locate-fixed"></i></button></div>
+          </div>
+          <div class="map-footer"><div><strong>24</strong><span>intersections monitored</span></div><div><strong>96.4%</strong><span>camera uptime</span></div><div><strong>12.8 km</strong><span>managed roadways</span></div><button class="text-button">Open full map <i data-lucide="arrow-up-right"></i></button></div>
+        </article>
+
+        <article class="panel signal-panel"><div class="panel-heading"><div><p class="eyebrow">AI optimization</p><h2>Signal timing</h2></div><button class="icon-button small"><i data-lucide="more-horizontal"></i></button></div><div class="signal-status"><div class="signal-icon"><i data-lucide="traffic-cone"></i></div><div><strong>Adaptive mode is on</strong><span>Timing is being optimized in real time</span></div><label class="switch"><input type="checkbox" checked id="adaptiveToggle"><span></span></label></div><div class="intersection-list"><div class="list-head"><span>Intersection</span><span>Phase</span><span>Wait</span></div><div class="intersection"><div class="intersection-name"><span class="traffic-status green-dot"></span><div><strong>5th &amp; Market</strong><small>Signal #104</small></div></div><span class="phase green-text">Green · 18s</span><span class="wait-time">12s</span></div><div class="intersection"><div class="intersection-name"><span class="traffic-status yellow-dot"></span><div><strong>Central &amp; 8th</strong><small>Signal #089</small></div></div><span class="phase yellow-text">Yellow · 04s</span><span class="wait-time">28s</span></div><div class="intersection"><div class="intersection-name"><span class="traffic-status red-dot"></span><div><strong>Oak &amp; 14th</strong><small>Signal #122</small></div></div><span class="phase red-text">Red · 31s</span><span class="wait-time">46s</span></div><div class="intersection"><div class="intersection-name"><span class="traffic-status green-dot"></span><div><strong>River &amp; Pine</strong><small>Signal #067</small></div></div><span class="phase green-text">Green · 26s</span><span class="wait-time">08s</span></div></div><button class="secondary-button full-width" id="signalsBtn">View all signals <i data-lucide="arrow-right"></i></button></article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel forecast-panel"><div class="panel-heading"><div><p class="eyebrow">Predictive intelligence</p><h2>Congestion forecast</h2></div><button class="select-button">Next 6 hours <i data-lucide="chevron-down"></i></button></div><div class="forecast-summary"><div><strong>Low congestion</strong><span>Peak expected at 5:30 PM</span></div><div class="forecast-score"><span>Predicted flow</span><strong>84<span>%</span></strong></div></div><div class="chart"><div class="chart-y"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div><svg viewBox="0 0 700 145" preserveAspectRatio="none" role="img" aria-label="Congestion forecast line chart"><defs><linearGradient id="areaGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#9b8cff" stop-opacity=".25"/><stop offset="100%" stop-color="#9b8cff" stop-opacity="0"/></linearGradient></defs><path class="area" d="M0,93 C50,87 74,71 125,75 S196,93 240,86 S298,46 350,56 S415,76 462,62 S516,29 561,39 S614,76 700,66 L700,145 L0,145Z"/><path class="line" d="M0,93 C50,87 74,71 125,75 S196,93 240,86 S298,46 350,56 S415,76 462,62 S516,29 561,39 S614,76 700,66"/><circle cx="561" cy="39" r="5" class="chart-point"/></svg><div class="chart-x"><span>10 AM</span><span>11 AM</span><span>12 PM</span><span>1 PM</span><span>2 PM</span><span>3 PM</span><span>4 PM</span></div></div></article>
+        <article class="panel incident-panel"><div class="panel-heading"><div><p class="eyebrow">Computer vision</p><h2>Recent incidents</h2></div><span class="badge warning">3 active</span></div><div class="incident-list"><div class="incident-row"><div class="incident-type accident"><i data-lucide="car-front"></i></div><div class="incident-copy"><strong>Vehicle stopped in lane</strong><span>Central Ave · 4 min ago</span></div><span class="severity high">High</span><button class="more-button"><i data-lucide="more-horizontal"></i></button></div><div class="incident-row"><div class="incident-type obstruction"><i data-lucide="construction"></i></div><div class="incident-copy"><strong>Road obstruction detected</strong><span>Oak Street · 18 min ago</span></div><span class="severity medium">Medium</span><button class="more-button"><i data-lucide="more-horizontal"></i></button></div><div class="incident-row"><div class="incident-type crowd"><i data-lucide="users"></i></div><div class="incident-copy"><strong>Unusual traffic pattern</strong><span>Riverfront · 26 min ago</span></div><span class="severity low">Low</span><button class="more-button"><i data-lucide="more-horizontal"></i></button></div></div><button class="text-button all-incidents">View incident log <i data-lucide="arrow-up-right"></i></button></article>
+      </section>
+      <footer class="page-footer"><span>Flowstate AI Traffic Management</span><span><span class="pulse-dot"></span> All systems operational</span><span>v2.4.1</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"><i data-lucide="check-circle-2"></i><span>Data refreshed successfully</span></div>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="script.js"></script>
+</body>
+</html>
